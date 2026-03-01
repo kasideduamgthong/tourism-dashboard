@@ -11,10 +11,7 @@ app = dash.Dash(__name__)
 
 app.layout = html.Div(
     [
-        html.H1(
-    "Thailand Tourism Travel Dashboard",
-    style={'textAlign': 'center', 'color': '#2c3e50'}
-),
+        html.H1("Tourism Dashboard"),
         html.Label("Select Year"),
         dcc.Dropdown(
             id="year-dropdown",
@@ -27,7 +24,7 @@ app.layout = html.Div(
             options=[{"label": r, "value": r} for r in df["region"].unique()],
             value=df["region"].unique()[0],
         ),
-        dcc.Graph(id="line-chart"),
+        dcc.Graph(id="line-chart", style={'height': '500px'}),
         dcc.Graph(id="bar-chart"),
         dcc.Graph(id="pie-chart"),
     ]
@@ -72,4 +69,4 @@ def update_bar_pie(selected_year):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run_server(debug=True)
