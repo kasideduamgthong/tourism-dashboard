@@ -16,3 +16,7 @@ regions = st.sidebar.multiselect('เลือกภูมิภาค:', options=df['region'].unique(),
 filtered_df = df[df['region'].isin(regions)]
 
 st.metric('ค่าเฉลี่ยร้อยละการท่องเที่ยว', f'{filtered_df['per_travel'].mean():.2f}%')
+
+st.subheader('?? แนวโน้มรายปี')
+fig1 = px.line(filtered_df, x='year', y='per_travel', color='region', markers=True)
+st.plotly_chart(fig1, use_container_width=True)
