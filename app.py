@@ -6,3 +6,5 @@ df = pd.read_csv('data.csv')
 st.set_page_config(page_title='Tourism Dashboard', layout='wide')
 
 df['year'] = df['year'].astype(str)
+
+st.title('?? สถิติการท่องเที่ยวไทย')
