@@ -24,3 +24,9 @@ st.plotly_chart(fig1, use_container_width=True)
 st.subheader('?? เปรียบเทียบร้อยละตามภาค')
 fig2 = px.bar(filtered_df, x='region', y='per_travel', color='year', barmode='group')
 st.plotly_chart(fig2, use_container_width=True)
+
+st.subheader('?? สัดส่วนภาพรวมปีล่าสุด')
+latest_year = df['year'].max()
+pie_data = df[df['year'] == latest_year]
+fig3 = px.pie(pie_data, values='per_travel', names='region', hole=0.4)
+st.plotly_chart(fig3, use_container_width=True)
