@@ -36,3 +36,5 @@ st.plotly_chart(fig3, use_container_width=True)
 st.info(f'ข้อมูลอ้างอิงจาก: {df['source'].iloc[0]}')
 
 # Documentation: This app filters tourism data by region and visualizes trends using Plotly.
+
+st.sidebar.caption('จัดทำเพื่อการทดสอบความเข้าใจ Dashboard และ Git')
