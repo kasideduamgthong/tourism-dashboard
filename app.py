@@ -14,3 +14,5 @@ st.sidebar.header('?? ค้นหาข้อมูล')
 regions = st.sidebar.multiselect('เลือกภูมิภาค:', options=df['region'].unique(), default=df['region'].unique())
 
 filtered_df = df[df['region'].isin(regions)]
+
+st.metric('ค่าเฉลี่ยร้อยละการท่องเที่ยว', f'{filtered_df['per_travel'].mean():.2f}%')
