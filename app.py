@@ -33,7 +33,7 @@ app.layout = html.Div(
 
 @app.callback(Output("line-chart", "figure"), Input("region-dropdown", "value"))
 # Update line chart based on selected region
-def update_line(selected_region):
+def update_line_chart(selected_region):
     filtered_df = df[df["region"] == selected_region]
     fig = px.line(
         filtered_df,
