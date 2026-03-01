@@ -1,48 +1,37 @@
-\# Tourism Dashboard
+Tourism Dashboard
+แดชบอร์ดแสดงผลข้อมูลการท่องเที่ยวแบบ Interactive พัฒนาด้วย Dash และ Plotly เพื่อวิเคราะห์แนวโน้มการเดินทางตามปีและภูมิภาค
+
+ความสามารถของระบบ
+
+- เลือกดูข้อมูลตาม ปี (Year)
+
+- เลือกดูข้อมูลตาม ภูมิภาค (Region)
+
+- แสดงผลผ่านกราฟ:
+
+Line Chart (แนวโน้มรายปี)
+
+Bar Chart (เปรียบเทียบแต่ละภูมิภาค)
+
+Pie Chart (สัดส่วนการเดินทาง)
 
 
+วิธีรันโปรเจกต์
+ 1.สร้าง Virtual Environment
+python -m venv venv
 
-This dashboard visualizes travel percentage by region and year.
+เปิดใช้งาน (Windows)
 
+venv\Scripts\activate
+ 2.ติดตั้งไลบรารี
+pip install dash plotly pandas
 
-
-\## Features
-
-\- Line chart (trend by region)
-
-\- Bar chart (compare regions by year)
-
-\- Pie chart (distribution by year)
-
-\- Interactive dropdown filters
-
-
-
-\## How to Run
-
-
-
-1\. Activate virtual environment
-
-2\. Install dependencies
-
-
+หรือ
 
 pip install -r requirements.txt
-
-
-
-3\. Run the app
-
-
-
+ 3.รันโปรแกรม
 python app.py
 
-
-
-4\. Open browser
-
-
-
-http://127.0.0.1:8050
+เปิดเบราว์เซอร์ไปที่
+http://127.0.0.1:8050/
 
