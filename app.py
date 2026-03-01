@@ -27,6 +27,11 @@ app.layout = html.Div(
         dcc.Graph(id="line-chart", style={'height': '500px'}),
         dcc.Graph(id="bar-chart", style={'height': '500px'}),
         dcc.Graph(id="pie-chart", style={'height': '500px'}),
+        html.Hr(),
+        html.P(
+            "Data Source: Tourism dataset provided for academic assignment.",
+            style={'textAlign': 'center', 'fontSize': '14px'}
+        ),
     ]
 )
 
