@@ -30,3 +30,5 @@ latest_year = df['year'].max()
 pie_data = df[df['year'] == latest_year]
 fig3 = px.pie(pie_data, values='per_travel', names='region', hole=0.4)
 st.plotly_chart(fig3, use_container_width=True)
+
+# Layout adjustment using columns
