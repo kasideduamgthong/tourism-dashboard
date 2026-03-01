@@ -25,8 +25,8 @@ app.layout = html.Div(
             value=df["region"].unique()[0],
         ),
         dcc.Graph(id="line-chart", style={'height': '500px'}),
-        dcc.Graph(id="bar-chart"),
-        dcc.Graph(id="pie-chart"),
+        dcc.Graph(id="bar-chart", style={'height': '500px'}),
+        dcc.Graph(id="pie-chart", style={'height': '500px'}),
     ]
 )
 
