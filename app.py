@@ -32,3 +32,5 @@ fig3 = px.pie(pie_data, values='per_travel', names='region', hole=0.4)
 st.plotly_chart(fig3, use_container_width=True)
 
 # Layout adjustment using columns
+
+st.info(f'ข้อมูลอ้างอิงจาก: {df['source'].iloc[0]}')
