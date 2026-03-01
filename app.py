@@ -10,3 +10,5 @@ df['year'] = df['year'].astype(str)
 st.title('?? สถิติการท่องเที่ยวไทย')
 
 st.sidebar.header('?? ค้นหาข้อมูล')
+
+regions = st.sidebar.multiselect('เลือกภูมิภาค:', options=df['region'].unique(), default=df['region'].unique())
