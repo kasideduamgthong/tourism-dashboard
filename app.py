@@ -46,6 +46,7 @@ def update_line_chart(selected_region):
         y="per_travel",
         title=f"Trend in {selected_region}",
         markers=True,
+        color_discrete_sequence=["#1f77b4"]
     )
     return fig
 
@@ -63,6 +64,7 @@ def update_bar_pie(selected_year):
         x="region",
         y="per_travel",
         title=f"Travel by Region in {selected_year}",
+        color_discrete_sequence=["#2ecc71"]
     )
 
     pie_fig = px.pie(
