@@ -1,40 +1,72 @@
-import streamlit as st
-import pandas as pd
+import dash
+from dash import dcc, html
+from dash.dependencies import Input, Output
 import plotly.express as px
+import pandas as pd
 
-df = pd.read_csv('data.csv')
-st.set_page_config(page_title='Tourism Dashboard', layout='wide')
+# เนเธซเธฅเธ”เธเนเธญเธกเธนเธฅ
+df = pd.read_csv("data.csv")
 
-df['year'] = df['year'].astype(str)
+app = dash.Dash(__name__)
 
-st.title('?? สถิติการท่องเที่ยวไทย')
+app.layout = html.Div(
+    [
+        html.H1("Tourism Dashboard"),
+        html.Label("Select Year"),
+        dcc.Dropdown(
+            id="year-dropdown",
+            options=[{"label": y, "value": y} for y in sorted(df["year"].unique())],
+            value=df["year"].min(),
+        ),
+        html.Label("Select Region"),
+        dcc.Dropdown(
+            id="region-dropdown",
+            options=[{"label": r, "value": r} for r in df["region"].unique()],
+            value=df["region"].unique()[0],
+        ),
+        dcc.Graph(id="line-chart"),
+        dcc.Graph(id="bar-chart"),
+        dcc.Graph(id="pie-chart"),
+    ]
+)
 
-st.sidebar.header('?? ค้นหาข้อมูล')
 
-regions = st.sidebar.multiselect('เลือกภูมิภาค:', options=df['region'].unique(), default=df['region'].unique())
+@app.callback(Output("line-chart", "figure"), Input("region-dropdown", "value"))
+def update_line(selected_region):
+    filtered_df = df[df["region"] == selected_region]
+    fig = px.line(
+        filtered_df,
+        x="year",
+        y="per_travel",
+        title=f"Trend in {selected_region}",
+        markers=True,
+    )
+    return fig
 
-filtered_df = df[df['region'].isin(regions)]
 
-st.metric('ค่าเฉลี่ยร้อยละการท่องเที่ยว', f'{filtered_df['per_travel'].mean():.2f}%')
+@app.callback(
+    [Output("bar-chart", "figure"), Output("pie-chart", "figure")],
+    Input("year-dropdown", "value"),
+)
+def update_bar_pie(selected_year):
+    filtered_df = df[df["year"] == selected_year]
 
-st.subheader('?? แนวโน้มรายปี')
-fig1 = px.line(filtered_df, x='year', y='per_travel', color='region', markers=True)
-st.plotly_chart(fig1, use_container_width=True)
+    bar_fig = px.bar(
+        filtered_df,
+        x="region",
+        y="per_travel",
+        title=f"Travel by Region in {selected_year}",
+    )
 
-st.subheader('?? เปรียบเทียบร้อยละตามภาค')
-fig2 = px.bar(filtered_df, x='region', y='per_travel', color='year', barmode='group')
-st.plotly_chart(fig2, use_container_width=True)
+    pie_fig = px.pie(
+        filtered_df,
+        names="region",
+        values="per_travel",
+        title=f"Distribution in {selected_year}",
+    )
 
-st.subheader('?? สัดส่วนภาพรวมปีล่าสุด')
-latest_year = df['year'].max()
-pie_data = df[df['year'] == latest_year]
-fig3 = px.pie(pie_data, values='per_travel', names='region', hole=0.4)
-st.plotly_chart(fig3, use_container_width=True)
+    return bar_fig, pie_fig
 
-# Layout adjustment using columns
 
-st.info(f'ข้อมูลอ้างอิงจาก: {df['source'].iloc[0]}')
-
-# Documentation: This app filters tourism data by region and visualizes trends using Plotly.
-
-st.sidebar.caption('จัดทำเพื่อการทดสอบความเข้าใจ Dashboard และ Git')
+if __name__ == "__main__":
+    app.run(debug=True)
