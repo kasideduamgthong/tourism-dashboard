@@ -12,13 +12,13 @@ app = dash.Dash(__name__)
 app.layout = html.Div(
     [
         html.H1("Tourism Dashboard"),
-        html.Label("Select Year"),
+        html.Label("Select Year (Filter by Year)"),
         dcc.Dropdown(
             id="year-dropdown",
             options=[{"label": y, "value": y} for y in sorted(df["year"].unique())],
             value=df["year"].min(),
         ),
-        html.Label("Select Region"),
+        html.Label("Select Region (Filter by Region)"),
         dcc.Dropdown(
             id="region-dropdown",
             options=[{"label": r, "value": r} for r in df["region"].unique()],
