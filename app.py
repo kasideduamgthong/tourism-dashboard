@@ -20,3 +20,7 @@ st.metric('ค่าเฉลี่ยร้อยละการท่องเที่ยว', f'{filtered_df['per_travel'].mean():.2
 st.subheader('?? แนวโน้มรายปี')
 fig1 = px.line(filtered_df, x='year', y='per_travel', color='region', markers=True)
 st.plotly_chart(fig1, use_container_width=True)
+
+st.subheader('?? เปรียบเทียบร้อยละตามภาค')
+fig2 = px.bar(filtered_df, x='region', y='per_travel', color='year', barmode='group')
+st.plotly_chart(fig2, use_container_width=True)
