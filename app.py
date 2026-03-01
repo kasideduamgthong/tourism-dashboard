@@ -32,6 +32,7 @@ app.layout = html.Div(
 
 
 @app.callback(Output("line-chart", "figure"), Input("region-dropdown", "value"))
+# Update line chart based on selected region
 def update_line(selected_region):
     filtered_df = df[df["region"] == selected_region]
     fig = px.line(
@@ -48,6 +49,7 @@ def update_line(selected_region):
     [Output("bar-chart", "figure"), Output("pie-chart", "figure")],
     Input("year-dropdown", "value"),
 )
+# Update bar and pie charts based on selected year
 def update_bar_pie(selected_year):
     filtered_df = df[df["year"] == selected_year]
 
