@@ -11,7 +11,10 @@ app = dash.Dash(__name__)
 
 app.layout = html.Div(
     [
-        html.H1("Tourism Dashboard"),
+        html.H1(
+    "Thailand Tourism Travel Dashboard",
+    style={'textAlign': 'center', 'color': '#2c3e50'}
+),
         html.Label("Select Year"),
         dcc.Dropdown(
             id="year-dropdown",
